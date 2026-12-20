@@ -1,0 +1,14 @@
+# Fichiers de compilation
+build/
+*.o
+*.d
+
+# Exécutables
+prim
+exe
+
+# Fichiers d'éditeur
+*.swp
+*.swo
+*~
+.vscode/
