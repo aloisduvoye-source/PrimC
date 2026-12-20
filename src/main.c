@@ -30,7 +30,7 @@ int main(int argc, char* argv[]){
 	// GENERATION
 	prim(&grid);
 
-	afficherGrid(grid);
+	printGrid(&grid);
 	freeGrid(&grid);
 	return 0;
 }

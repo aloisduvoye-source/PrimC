@@ -49,6 +49,6 @@ Le résultat est un labyrinthe **parfait** : sans boucle, et toutes les cellules
 ```
 src/
 ├── main.c    arguments, initialisation, affichage
-├── grid.h/c  structure Grid (création, remplissage, affichage, libération)
+├── grid.h/c  structure Grid (création, remplissage, lecture, affichage, libération), partagé avec AstarC
 └── prim.h/c  génération du labyrinthe
 ```

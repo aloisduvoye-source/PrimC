@@ -1,6 +1,8 @@
 #include<stdlib.h>
 #include "prim.h"
 
+#define FRONTIER 'F'	// case déjà dans la frontière (évite les doublons)
+
 // voisins à distance 2 (haut, bas, gauche, droite)
 static const int DY[4] = {-2, 2, 0, 0};
 static const int DX[4] = { 0, 0,-2, 2};
@@ -16,7 +18,7 @@ static void addFrontier(Grid* g, Pos* f, int* n, int y, int x){
 		int ny = y + DY[d], nx = x + DX[d];
 		if (isCell(g, ny, nx) && g->data[ny][nx] == WALL){
 			g->data[ny][nx] = FRONTIER;
-			f[(*n)++] = (Pos){ny, nx};
+			f[(*n)++] = (Pos){.x = nx, .y = ny};
 		}
 	}
 }
@@ -43,7 +45,7 @@ void prim(Grid* g){
 		for (int d = 0; d < 4; d++){
 			int ny = c.y + DY[d], nx = c.x + DX[d];
 			if (isCell(g, ny, nx) && g->data[ny][nx] == PATH){
-				in[m++] = (Pos){ny, nx};
+				in[m++] = (Pos){.x = nx, .y = ny};
 			}
 		}
 

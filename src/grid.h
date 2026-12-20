@@ -3,7 +3,11 @@
 
 #define WALL '#'
 #define PATH ' '
-#define FRONTIER 'F'	// case déjà dans la frontière (évite les doublons)
+
+typedef struct{
+	int x;
+	int y;
+}Pos;
 
 typedef struct{
 	int height;
@@ -11,14 +15,11 @@ typedef struct{
 	char** data;
 }Grid;
 
-typedef struct{
-	int y;
-	int x;
-}Pos;
-
 Grid createGrid(int h, int w);
 void fillGrid(Grid* g, char c);
-void afficherGrid(Grid g);
+void printGrid(const Grid* g);
 void freeGrid(Grid* g);
+
+int loadGrid(const char* path, Grid* g);
 
 #endif
